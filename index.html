@@ -1,0 +1,540 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#160d25">
+
+  <title>FYA Purple | BTS Community</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --background: #120b1d;
+      --panel: #211432;
+      --panel-light: #2c1c40;
+      --purple: #a77bdb;
+      --purple-light: #d3b5f5;
+      --white: #f8f3ff;
+      --muted: #b9a9c9;
+      --border: rgba(211,181,245,.17);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      background:
+        radial-gradient(ellipse at 15% 15%, rgba(130,78,180,.18), transparent 35%),
+        radial-gradient(ellipse at 90% 85%, rgba(93,52,139,.17), transparent 35%),
+        var(--background);
+      color: var(--white);
+      font-family: 'DM Sans', sans-serif;
+      padding: 35px 18px;
+      overflow-x: hidden;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .stars {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+
+    .star {
+      position: absolute;
+      color: rgba(211,181,245,.5);
+      animation: twinkle 4s infinite ease-in-out;
+    }
+
+    .star:nth-child(1) { top: 12%; left: 8%; font-size: 19px; }
+    .star:nth-child(2) { top: 25%; right: 12%; font-size: 13px; animation-delay: 1s; }
+    .star:nth-child(3) { bottom: 15%; left: 14%; font-size: 15px; animation-delay: 2s; }
+    .star:nth-child(4) { bottom: 25%; right: 9%; font-size: 22px; animation-delay: .5s; }
+    .star:nth-child(5) { top: 55%; left: 4%; font-size: 11px; animation-delay: 1.5s; }
+
+    @keyframes twinkle {
+      0%, 100% { opacity: .3; transform: scale(.85); }
+      50% { opacity: 1; transform: scale(1.15); }
+    }
+
+    .container {
+      position: relative;
+      z-index: 1;
+      max-width: 1050px;
+      margin: auto;
+    }
+
+    .top-label {
+      text-align: center;
+      color: var(--purple-light);
+      font-size: 11px;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      margin-bottom: 22px;
+    }
+
+    .main-card {
+      background: rgba(33,20,50,.94);
+      border: 1px solid var(--border);
+      border-radius: 25px;
+      padding: 45px;
+      box-shadow: 0 25px 80px rgba(0,0,0,.35);
+      backdrop-filter: blur(12px);
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: .9fr 1.1fr;
+      gap: 45px;
+      align-items: center;
+    }
+
+    .brand {
+      text-align: center;
+      padding: 15px;
+    }
+
+    .logo {
+      width: 100%;
+      max-width: 300px;
+      height: auto;
+      object-fit: contain;
+      filter: drop-shadow(0 8px 25px rgba(167,123,219,.2));
+    }
+
+    .brand h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 38px;
+      margin-top: 18px;
+      letter-spacing: 2px;
+    }
+
+    .brand p {
+      color: var(--purple-light);
+      font-size: 12px;
+      letter-spacing: 3px;
+      margin-top: 9px;
+      text-transform: uppercase;
+    }
+
+    .intro {
+      border-left: 1px solid var(--border);
+      padding-left: 38px;
+    }
+
+    .eyebrow {
+      color: var(--purple-light);
+      font-size: 11px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+
+    .intro h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(27px, 4vw, 40px);
+      line-height: 1.2;
+      margin-bottom: 15px;
+    }
+
+    .intro h2 span {
+      color: var(--purple-light);
+    }
+
+    .intro p {
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.8;
+      max-width: 430px;
+    }
+
+    .divider {
+      height: 1px;
+      background: var(--border);
+      margin: 38px 0;
+    }
+
+    .section-heading {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .section-heading h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 22px;
+      font-weight: 600;
+    }
+
+    .section-heading span {
+      color: var(--purple-light);
+      font-size: 17px;
+    }
+
+    .section-description {
+      color: var(--muted);
+      font-size: 13px;
+      margin-top: -12px;
+      margin-bottom: 22px;
+      line-height: 1.6;
+    }
+
+    .links-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 13px;
+    }
+
+    .link-card {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      padding: 18px;
+      background: var(--panel-light);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      transition: .25s ease;
+      min-height: 78px;
+    }
+
+    .link-card:hover {
+      transform: translateY(-3px);
+      background: #38244e;
+      border-color: rgba(211,181,245,.5);
+      box-shadow: 0 8px 25px rgba(0,0,0,.15);
+    }
+
+    .link-icon {
+      width: 42px;
+      height: 42px;
+      flex-shrink: 0;
+      display: grid;
+      place-items: center;
+      border-radius: 12px;
+      background: rgba(167,123,219,.15);
+      color: var(--purple-light);
+      font-size: 19px;
+    }
+
+    .link-text {
+      flex: 1;
+    }
+
+    .link-text strong {
+      display: block;
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 5px;
+    }
+
+    .link-text small {
+      color: var(--muted);
+      font-size: 11px;
+    }
+
+    .arrow {
+      color: var(--purple-light);
+      font-size: 19px;
+    }
+
+    .tools-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 13px;
+    }
+
+    .tool-card {
+      padding: 20px;
+      background: rgba(44,28,64,.65);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      transition: .25s;
+    }
+
+    .tool-card:hover {
+      border-color: rgba(211,181,245,.5);
+      transform: translateY(-3px);
+    }
+
+    .tool-card .tool-icon {
+      font-size: 22px;
+      margin-bottom: 13px;
+      display: block;
+    }
+
+    .tool-card strong {
+      display: block;
+      font-size: 13px;
+      margin-bottom: 6px;
+    }
+
+    .tool-card small {
+      color: var(--muted);
+      font-size: 11px;
+      line-height: 1.5;
+    }
+
+    .social {
+      display: flex;
+      justify-content: center;
+      margin-top: 32px;
+    }
+
+    .instagram {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 22px;
+      border: 1px solid var(--border);
+      border-radius: 30px;
+      color: var(--purple-light);
+      font-size: 13px;
+      transition: .2s;
+    }
+
+    .instagram:hover {
+      background: var(--panel-light);
+      border-color: var(--purple);
+    }
+
+    footer {
+      text-align: center;
+      padding: 25px 10px 5px;
+      color: #8d7b9f;
+      font-size: 11px;
+      letter-spacing: 1px;
+    }
+
+    footer span {
+      color: var(--purple-light);
+    }
+
+    @media (max-width: 700px) {
+      body {
+        padding: 20px 12px;
+      }
+
+      .main-card {
+        padding: 27px 19px;
+        border-radius: 20px;
+      }
+
+      .hero {
+        grid-template-columns: 1fr;
+        gap: 25px;
+      }
+
+      .brand {
+        padding: 0;
+      }
+
+      .logo {
+        max-width: 210px;
+      }
+
+      .brand h1 {
+        font-size: 31px;
+      }
+
+      .intro {
+        border-left: none;
+        border-top: 1px solid var(--border);
+        padding: 25px 0 0;
+        text-align: center;
+      }
+
+      .intro p {
+        margin: auto;
+      }
+
+      .links-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .tools-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .divider {
+        margin: 28px 0;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="stars">
+    <span class="star">✦</span>
+    <span class="star">✧</span>
+    <span class="star">✦</span>
+    <span class="star">✧</span>
+    <span class="star">✦</span>
+  </div>
+
+  <main class="container">
+
+    <div class="top-label">✦ A BTS community ✦</div>
+
+    <div class="main-card">
+
+      <!-- PRESENTACIÓN -->
+      <section class="hero">
+
+        <div class="brand">
+          <!-- Guarda tu logo con este nombre en la misma carpeta -->
+          <img src="logo-fya.jpeg" alt="Logo FYA Purple" class="logo">
+
+          <h1>FYA PURPLE</h1>
+          <p>Forever Young Army</p>
+        </div>
+
+        <div class="intro">
+          <div class="eyebrow">Bienvenidos a nuestra comunidad</div>
+
+          <h2>Un espacio para compartir nuestra pasión por <span>BTS.</span></h2>
+
+          <p>
+            Bienvenid@ a FYA Purple. Aquí encontrarás toda la información
+            de nuestra comunidad, reglamentos, grupos de WhatsApp y
+            herramientas para participar en nuestras subastas y compras grupales.
+          </p>
+        </div>
+
+      </section>
+
+      <div class="divider"></div>
+
+      <!-- COMUNIDAD -->
+      <section>
+        <div class="section-heading">
+          <span>☾</span>
+          <h3>Comunidad</h3>
+        </div>
+
+        <p class="section-description">
+          Accede a nuestros grupos y conoce las reglas antes de participar.
+        </p>
+
+        <div class="links-grid">
+
+          <a class="link-card" href="#" target="_blank">
+            <div class="link-icon">📜</div>
+            <div class="link-text">
+              <strong>Reglas de subasta</strong>
+              <small>Reglamento para compradoras y subastadoras</small>
+            </div>
+            <span class="arrow">↗</span>
+          </a>
+
+          <a class="link-card" href="#" target="_blank">
+            <div class="link-icon">🛍️</div>
+            <div class="link-text">
+              <strong>Reglas del GO</strong>
+              <small>Normas de compras grupales</small>
+            </div>
+            <span class="arrow">↗</span>
+          </a>
+
+          <a class="link-card" href="#" target="_blank">
+            <div class="link-icon">🔨</div>
+            <div class="link-text">
+              <strong>Grupo de subastas</strong>
+              <small>Participa en nuestras subastas</small>
+            </div>
+            <span class="arrow">↗</span>
+          </a>
+
+          <a class="link-card" href="#" target="_blank">
+            <div class="link-icon">📦</div>
+            <div class="link-text">
+              <strong>Grupo de GO</strong>
+              <small>Compras grupales y pedidos</small>
+            </div>
+            <span class="arrow">↗</span>
+          </a>
+
+          <a class="link-card" href="https://chat.whatsapp.com/EAILCCwkBqy6Y4eyFUyILt" target="_blank">
+            <div class="link-icon">💜</div>
+            <div class="link-text">
+              <strong>Comunidad FYA Purple</strong>
+              <small>Únete a nuestra comunidad</small>
+            </div>
+            <span class="arrow">↗</span>
+          </a>
+
+        </div>
+      </section>
+
+      <div class="divider"></div>
+
+      <!-- HERRAMIENTAS -->
+      <section>
+        <div class="section-heading">
+          <span>✧</span>
+          <h3>Herramientas y pedidos</h3>
+        </div>
+
+        <p class="section-description">
+          Recursos útiles para organizar y consultar tus compras.
+          Esta sección se irá actualizando con nuevas herramientas.
+        </p>
+
+        <div class="tools-grid">
+
+          <a class="tool-card" href="#">
+            <span class="tool-icon">📊</span>
+            <strong>Excel de pedidos</strong>
+            <small>Consulta el registro y estado de tus pedidos.</small>
+          </a>
+
+          <a class="tool-card" href="#">
+            <span class="tool-icon">📝</span>
+            <strong>Formularios</strong>
+            <small>Completa formularios de envíos, entregas y solicitudes.</small>
+          </a>
+
+          <a class="tool-card" href="#">
+            <span class="tool-icon">🚚</span>
+            <strong>Envíos y entregas</strong>
+            <small>Información y recursos para coordinar tus productos.</small>
+          </a>
+
+        </div>
+      </section>
+
+      <!-- INSTAGRAM -->
+      <div class="social">
+        <a class="instagram"
+           href="https://www.instagram.com/fya.purple/"
+           target="_blank">
+          ◎ &nbsp; Síguenos en Instagram · @fya.purple
+        </a>
+      </div>
+
+    </div>
+
+    <footer>
+      Made with <span>♥</span> by FYA Purple · BTS Community
+    </footer>
+
+  </main>
+
+</body>
+</html>
